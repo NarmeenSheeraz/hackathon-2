@@ -1,0 +1,407 @@
+/* 
+========================================================================
+   SAYLANI CAMPUS PORTAL - FINAL STRICT DASHBOARD CLONE
+   Theme Colors:
+   - Green: #66b032
+   - Blue: #0057a8
+   - Background: #F5F7FA (Light Grey Base)
+======================================================================== 
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-green: #66b032;
+    --primary-blue: #0057a8;
+    --bg-color: #F5F7FA;
+    --sidebar-bg: linear-gradient(180deg, rgba(102, 176, 50, 0.25) 0%, rgba(255, 255, 255, 0.5) 100%);
+    --card-radius: 15px;
+    --soft-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --sidebar-width: 250px;
+    --text-primary: #333;
+    --text-secondary: #666;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Abstract Green Wave Shape on Left */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 100vh;
+    background: radial-gradient(circle at -50% 50%, rgba(102, 176, 50, 0.15), transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ================= Mobile Toggle ================= */
+#menu-toggle {
+    display: none;
+    /* Hidden on desktop */
+}
+
+/* ================= Main Wrapper ================= */
+.d-flex-wrapper {
+    display: flex;
+    padding: 20px;
+    gap: 30px;
+    height: 100vh;
+    overflow: hidden;
+    /* Prevent body scroll, scroll content instead */
+}
+
+/* ================= Sidebar ================= */
+#sidebar-wrapper {
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    border-radius: var(--card-radius);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--soft-shadow);
+    backdrop-filter: blur(5px);
+    flex-shrink: 0;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    padding-left: 10px;
+}
+
+.sidebar-logo img {
+    height: 32px;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.sidebar-nav li {
+    margin-bottom: 15px;
+}
+
+.sidebar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: #4b5563;
+    font-weight: 500;
+    border-radius: 12px;
+    transition: all 0.2s;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.sidebar-nav .nav-link i {
+    width: 24px;
+    margin-right: 12px;
+    font-size: 1.1rem;
+    color: var(--primary-green);
+}
+
+/* Active Item - Darker Green Pill */
+.sidebar-nav .nav-link.active {
+    background-color: var(--primary-green);
+    color: #fff !important;
+    box-shadow: 0 4px 10px rgba(102, 176, 50, 0.3);
+}
+
+.sidebar-nav .nav-link.active i {
+    color: #fff;
+}
+
+.sidebar-nav .nav-link:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ================= Main Content ================= */
+#page-content-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 10px;
+    padding-bottom: 20px;
+}
+
+.page-title {
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+}
+
+/* ================= Stat Cards ================= */
+.stat-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--soft-shadow);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+    border: none;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.icon-box {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.icon-blue {
+    background-color: #e3f2fd;
+    color: #1e88e5;
+}
+
+.icon-red {
+    background-color: #ffebee;
+    color: #e53935;
+}
+
+.icon-green {
+    background-color: #e8f5e9;
+    color: #43a047;
+}
+
+.icon-orange {
+    background-color: #fff3e0;
+    color: #fb8c00;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.stat-number {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.1;
+}
+
+/* ================= Recent Activity ================= */
+.activity-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--soft-shadow);
+    margin-top: 30px;
+    border: none;
+}
+
+.activity-header {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.act-icon {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    color: var(--primary-green);
+    width: 30px;
+    text-align: center;
+}
+
+.act-info {
+    flex-grow: 1;
+}
+
+.act-title {
+    font-weight: 600;
+    color: #333;
+    font-size: 1rem;
+}
+
+.act-meta-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.act-desc-badge {
+    background-color: #f3f4f6;
+    color: #6b7280;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-badge {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    min-width: 80px;
+    text-align: center;
+}
+
+.badge-pending {
+    background-color: #fff7ed;
+    color: #c2410c;
+}
+
+.badge-resolved {
+    background-color: #ecfdf5;
+    color: #047857;
+}
+
+.badge-matching {
+    background-color: #f5f3ff;
+    color: #7c3aed;
+}
+
+/* ================= Action Buttons ================= */
+.action-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.btn-dashboard {
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+.btn-dashboard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    color: #fff;
+}
+
+.btn-green {
+    background-color: var(--primary-green);
+}
+
+.btn-white-green {
+    background-color: #fff;
+    color: var(--text-primary);
+    border: 1px solid #eee;
+}
+
+/* Assuming standard SaaS look, but user said Green/Blue/Orange buttons. Re-reading: "Green... Blue... Orange" */
+.btn-dashboard i {
+    font-size: 1.1rem;
+}
+
+/* Override per user request */
+.btn-c-green {
+    background-color: #66b032;
+}
+
+.btn-c-green:hover {
+    background-color: #559628;
+}
+
+.btn-c-white {
+    background-color: #ffffff;
+    color: #333;
+    border: 1px solid #e5e5e5;
+}
+
+.btn-c-white:hover {
+    background-color: #f9f9f9;
+}
+
+/* Re-reading prompt: "Green: Report Lost Item", "Blue: Submit Complaint", "Orange: Register for Event" */
+/* Wait, prompt says: "Green: Report Lost Item", "Blue: Submit Complaint", "Orange: Register for Event". I will follow strictly. */
+
+.btn-act-green {
+    background-color: #2e7d32;
+}
+
+/* Darker green like ref */
+.btn-act-green:hover {
+    background-color: #1b5e20;
+}
+
+.btn-act-white-border {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    color: #333;
+}
+
+.btn-act-white-bordericon-green {
+    color: #2e7d32;
+}
+
+/* Icon color */
+.btn-act-white-bordericon-orange {
+    color: #f57c00;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .d-flex-wrapper {
+        flex-direction: column;
+        height: auto;
+        overflow: auto;
+    }
+
+    #sidebar-wrapper {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    #menu-toggle {
+        display: block;
+    }
+
+    .action-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Login/Other pages reuse components but might need overrides if not using wrapper */

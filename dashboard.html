@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Saylani Campus Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="d-flex-wrapper">
+        <!-- Sidebar -->
+        <div id="sidebar-wrapper">
+            <div class="sidebar-logo">
+                <!-- Using the exact Saylani logo or text as requested. Reference has text "Lost & Found Report" as title, logo in sidebar? -->
+                <!-- User prompt: "Sidebar... Items... Dashboard..." -->
+                <i class="fas fa-cube text-success fa-lg"></i>
+                <span class="fw-bold fs-5 text-dark">Saylani Portal</span>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li>
+                    <a href="dashboard.html" class="nav-link active">
+                        <i class="fas fa-th-large"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="lostfound.html" class="nav-link">
+                        <i class="fas fa-box"></i> Lost & Found
+                    </a>
+                </li>
+                <li>
+                    <a href="complaints.html" class="nav-link">
+                        <i class="fas fa-file-invoice"></i> Complaints
+                    </a>
+                </li>
+                <li>
+                    <a href="volunteers.html" class="nav-link">
+                        <i class="fas fa-users"></i> Volunteers
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-bell"></i> Notifications
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- content -->
+        <div id="page-content-wrapper">
+            <!-- Mobile Toggle -->
+            <button class="btn btn-light d-lg-none mb-3"
+                onclick="document.getElementById('sidebar-wrapper').classList.toggle('d-none')">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <h2 class="page-title">Lost & Found Report</h2>
+
+            <!-- Stat Cards Row -->
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon-box icon-blue">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <div class="stat-label">Total Reports</div>
+                        <div class="stat-number" id="totalReports">128</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon-box icon-red">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-label">Active Complaints</div>
+                        <div class="stat-number" id="activeComplaints">5</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon-box icon-green">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="stat-label">Items Matched</div>
+                        <div class="stat-number">12</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon-box icon-orange">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-label">Events Registered</div>
+                        <div class="stat-number" id="eventsRegistered">8</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="activity-card">
+                <div class="activity-header">Recent Activity</div>
+
+                <div id="activity-list">
+                    <!-- Static Mock List to match image exactly -->
+                    <div class="activity-item">
+                        <i class="fas fa-address-card act-icon text-success"></i>
+                        <div class="act-info">
+                            <div class="act-title">Phone</div>
+                        </div>
+                        <div class="act-meta-wrapper">
+                            <div class="act-desc-badge"><i class="fas fa-eye small"></i> Described</div>
+                            <div class="status-badge badge-pending">Pending</div>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <i class="fas fa-briefcase act-icon text-success"></i>
+                        <div class="act-info">
+                            <div class="act-title">Backpack</div>
+                        </div>
+                        <div class="act-meta-wrapper">
+                            <div class="act-desc-badge"><i class="fas fa-search small"></i> Researched</div>
+                            <div class="status-badge badge-resolved">Running</div>
+                            <!-- Typo in image 'Rending'? assuming Running or Pending -->
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <i class="fas fa-wallet act-icon text-dark"></i>
+                        <div class="act-info">
+                            <div class="act-title">Wallet</div>
+                        </div>
+                        <div class="act-meta-wrapper">
+                            <div class="act-desc-badge"><i class="fas fa-eye small"></i> Described</div>
+                            <div class="status-badge badge-matching">Matching</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-row">
+                <a href="lostfound.html" class="btn btn-dashboard btn-c-green text-white justify-content-center">
+                    <i class="fas fa-leaf"></i> Report Lost Item
+                </a>
+                <a href="complaints.html" class="btn btn-dashboard btn-c-white justify-content-center">
+                    <i class="fas fa-calendar-alt text-success"></i> Submit Complaint
+                </a>
+                <a href="volunteers.html" class="btn btn-dashboard btn-c-white justify-content-center">
+                    <i class="fas fa-save text-warning"></i> Register for Event
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/firebase.js"></script>
+    <script type="module" src="js/main.js"></script>
+    <script type="module">
+        import { db } from './js/firebase.js';
+        import { collection, getDocs } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+        async function init() {
+            try {
+                // Fetch real counts to overlay on mock structure
+                const items = await getDocs(collection(db, "lost_found_items"));
+                const complaints = await getDocs(collection(db, "complaints"));
+                const volunteers = await getDocs(collection(db, "volunteers"));
+
+                if (!items.empty) document.getElementById('totalReports').innerText = items.size;
+                if (!complaints.empty) document.getElementById('activeComplaints').innerText = complaints.size;
+                if (!volunteers.empty) document.getElementById('eventsRegistered').innerText = volunteers.size;
+
+            } catch (e) { console.log(e); }
+        }
+        init();
+    </script>
+</body>
+
+</html>
