@@ -4,124 +4,210 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Volunteers - Saylani Campus Portal</title>
+    <title>Volunteers (Admin) - Saylani Campus Portal</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Specific overrides for Admin Dashboard Table in Volunteers Page */
+        .admin-table-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--soft-shadow);
+            margin-top: 30px;
+        }
+
+        .table-custom-header th {
+            font-weight: 600;
+            color: #6b7280;
+            background-color: #f9fafb;
+            padding: 15px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .table-custom-row td {
+            vertical-align: middle;
+            padding: 15px;
+            font-weight: 500;
+            color: #1f2937;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .btn-status-custom {
+            min-width: 100px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            text-transform: uppercase;
+        }
+    </style>
 </head>
 
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
-        <div class="container-fluid">
-            <button type="button" id="sidebarCollapse" class="btn btn-light me-3">
+    <div class="d-flex-wrapper">
+        <!-- Sidebar -->
+        <div id="sidebar-wrapper">
+            <div class="sidebar-logo">
+                <i class="fas fa-cube text-success fa-lg"></i>
+                <span class="fw-bold fs-5 text-dark ms-2">Saylani Portal</span>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="lostfound.html" class="nav-link"><i class="fas fa-box"></i> Lost & Found</a></li>
+                <li><a href="complaints.html" class="nav-link"><i class="fas fa-file-invoice"></i> Complaints</a></li>
+                <li><a href="volunteers.html" class="nav-link active"><i class="fas fa-users"></i> Volunteers</a></li>
+                <li><a href="notifications.html" class="nav-link"><i class="fas fa-bell"></i> Notifications</a></li>
+            </ul>
+        </div>
+
+        <!-- Content -->
+        <div id="page-content-wrapper">
+            <!-- Mobile Toggle -->
+            <button class="btn btn-light d-lg-none mb-3"
+                onclick="document.getElementById('sidebar-wrapper').classList.toggle('d-none')">
                 <i class="fas fa-bars"></i>
             </button>
-            <a class="navbar-brand" href="#">
-                <img src="https://www.saylaniwelfare.com/static/media/logo_saylaniwelfare.22bf709605809177256c.png"
-                    alt="Saylani Logo" height="30">
-                Campus Portal
-            </a>
-            <div class="collapse navbar-collapse justify-content-end">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#" id="logoutBtn">Logout</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
 
-    <div class="d-flex">
-        <nav id="sidebar">
-            <div class="p-4 pt-5">
-                <ul class="list-unstyled components mb-5">
-                    <li><a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-                    </li>
-                    <li><a href="lostfound.html" class="nav-link"><i class="fas fa-box-open"></i> Lost & Found</a></li>
-                    <li><a href="complaints.html" class="nav-link"><i class="fas fa-exclamation-circle"></i>
-                            Complaints</a></li>
-                    <li><a href="volunteers.html" class="nav-link active"><i class="fas fa-hands-helping"></i>
-                            Volunteers</a></li>
-                </ul>
+            <!-- Header -->
+            <div class="d-flex align-items-center mb-4">
+                <div class="bg-success text-white rounded p-2 me-3 d-flex align-items-center justify-content-center"
+                    style="width: 40px; height: 40px;">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <!-- Image "Admin Dashboard" title retained as per previous strict clone -->
+                <h3 class="mb-0 fw-bold text-dark">Admin Dashboard</h3>
             </div>
-        </nav>
 
-        <div id="content">
-            <div class="container-fluid pt-5 mt-4">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h2 class="text-secondary">Volunteer Management</h2>
-                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#volunteerModal">
-                        <i class="fas fa-user-plus"></i> Register as Volunteer
-                    </button>
+            <!-- Stats Grid -->
+            <div class="row g-4 mb-4">
+                <!-- Total Users -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div class="icon-box" style="background-color: #e8f5e9; color: #2e7d32;">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Total Users</div>
+                        <div class="stat-number">540</div>
+                    </div>
                 </div>
 
-                <!-- Volunteers Table -->
-                <div class="card shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title mb-4">Registered Volunteers</h5>
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>Name</th>
-                                        <th>Event/Role</th>
-                                        <th>Availability</th>
-                                        <th>Date Registered</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="volunteersTableBody">
-                                    <tr>
-                                        <td colspan="5" class="text-center text-muted">Loading volunteers...</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                <!-- Open Complaints -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div class="icon-box" style="background-color: #ffebee; color: #ef5350;">
+                                <i class="fas fa-plus-square"></i>
+                            </div>
                         </div>
+                        <div class="stat-label">Open Complaints</div>
+                        <div class="stat-number">12</div>
+                    </div>
+                </div>
+
+                <!-- Lost Items Pending -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div class="icon-box" style="background-color: #e8f5e9; color: #2e7d32;">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Lost Items Pending</div>
+                        <div class="stat-number">6</div>
+                    </div>
+                </div>
+
+                <!-- Active Volunteers -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div class="icon-box" style="background-color: #e8f5e9; color: #2e7d32;">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Active Volunteers</div>
+                        <div class="stat-number">24</div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <!-- Volunteer Modal -->
-    <div class="modal fade" id="volunteerModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Volunteer Registration</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="volunteerForm">
-                        <div class="mb-3">
-                            <label class="form-label">Full Name</label>
-                            <input type="text" class="form-control" id="volName" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Event / Role</label>
-                            <input type="text" class="form-control" id="volEvent"
-                                placeholder="e.g. IT Workshop, Cleanup Drive" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Availability</label>
-                            <select class="form-select" id="volAvailability" required>
-                                <option value="Weekdays">Weekdays</option>
-                                <option value="Weekends">Weekends</option>
-                                <option value="All Days">All Days</option>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn btn-primary w-100">Register</button>
-                    </form>
+            <!-- Complaints Management Table -->
+            <div class="mb-3">
+                <h5 class="fw-bold text-dark">Complaints Management</h5>
+            </div>
+
+            <div class="admin-table-card p-0 overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-borderless mb-0">
+                        <thead>
+                            <tr class="table-custom-header">
+                                <th class="ps-4">ID</th>
+                                <th>User</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th class="text-end pe-4">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Mock Row 1 -->
+                            <tr class="table-custom-row">
+                                <td class="ps-4 text-muted">#506</td>
+                                <td>Dese Misher</td>
+                                <td>Complaints</td>
+                                <td>Main Hall</td>
+                                <td class="text-end pe-4">
+                                    <button
+                                        class="btn btn-success btn-sm btn-status-custom text-white">Resolved</button>
+                                </td>
+                            </tr>
+                            <!-- Mock Row 2 -->
+                            <tr class="table-custom-row">
+                                <td class="ps-4 text-muted">#502</td>
+                                <td>Meug Nphen</td>
+                                <td>Doctor</td>
+                                <td class="text-warning">DL Ground</td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-warning btn-sm btn-status-custom text-white">Pending</button>
+                                </td>
+                            </tr>
+                            <!-- Mock Row 3 -->
+                            <tr class="table-custom-row">
+                                <td class="ps-4 text-muted">#505</td>
+                                <td>Waore Fendly</td>
+                                <td>Ponkit</td>
+                                <td>Secrrt</td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-primary btn-sm btn-status-custom">Review</button>
+                                </td>
+                            </tr>
+                            <!-- Mock Row 4 -->
+                            <tr class="table-custom-row">
+                                <td class="ps-4 text-muted">#508</td>
+                                <td>Naw Leade</td>
+                                <td>Lost & Found</td>
+                                <td>Storage</td>
+                                <td class="text-end pe-4">
+                                    <button
+                                        class="btn btn-success btn-sm btn-status-custom text-white">Resolved</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
+
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="module" src="js/firebase.js"></script>
-    <script type="module" src="js/main.js"></script>
-    <script type="module" src="js/volunteers.js"></script>
+    <script src="js/main.js"></script>
+    <!-- Backend scripts removed -->
 </body>
 
 </html>

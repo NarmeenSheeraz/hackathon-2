@@ -16,10 +16,8 @@
         <!-- Sidebar -->
         <div id="sidebar-wrapper">
             <div class="sidebar-logo">
-                <!-- Using the exact Saylani logo or text as requested. Reference has text "Lost & Found Report" as title, logo in sidebar? -->
-                <!-- User prompt: "Sidebar... Items... Dashboard..." -->
                 <i class="fas fa-cube text-success fa-lg"></i>
-                <span class="fw-bold fs-5 text-dark">Saylani Portal</span>
+                <span class="fw-bold fs-5 text-dark ms-2">Saylani Portal</span>
             </div>
 
             <ul class="sidebar-nav">
@@ -44,7 +42,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="nav-link">
+                    <a href="notifications.html" class="nav-link">
                         <i class="fas fa-bell"></i> Notifications
                     </a>
                 </li>
@@ -126,7 +124,6 @@
                         <div class="act-meta-wrapper">
                             <div class="act-desc-badge"><i class="fas fa-search small"></i> Researched</div>
                             <div class="status-badge badge-resolved">Running</div>
-                            <!-- Typo in image 'Rending'? assuming Running or Pending -->
                         </div>
                     </div>
 
@@ -160,27 +157,8 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="module" src="js/firebase.js"></script>
-    <script type="module" src="js/main.js"></script>
-    <script type="module">
-        import { db } from './js/firebase.js';
-        import { collection, getDocs } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
-
-        async function init() {
-            try {
-                // Fetch real counts to overlay on mock structure
-                const items = await getDocs(collection(db, "lost_found_items"));
-                const complaints = await getDocs(collection(db, "complaints"));
-                const volunteers = await getDocs(collection(db, "volunteers"));
-
-                if (!items.empty) document.getElementById('totalReports').innerText = items.size;
-                if (!complaints.empty) document.getElementById('activeComplaints').innerText = complaints.size;
-                if (!volunteers.empty) document.getElementById('eventsRegistered').innerText = volunteers.size;
-
-            } catch (e) { console.log(e); }
-        }
-        init();
-    </script>
+    <script src="js/main.js"></script>
+    <!-- Backend scripts removed -->
 </body>
 
 </html>

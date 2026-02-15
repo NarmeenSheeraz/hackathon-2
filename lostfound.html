@@ -9,199 +9,255 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Specific page overrides if needed */
-        .form-card-lf {
+        .lf-form-card {
             background: #fff;
-            border-radius: var(--card-radius);
-            padding: 24px;
-            /* Requested 24px */
-            box-shadow: var(--soft-shadow);
-            height: 100%;
-            border: 1px solid rgba(0, 0, 0, 0.02);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .lf-header-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .form-label-custom {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-control-custom,
+        .form-select-custom {
+            background-color: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 0.95rem;
+            color: #4b5563;
+        }
+
+        .form-control-custom:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 87, 168, 0.1);
+        }
+
+        /* Urgency Pills */
+        .urgency-container {
+            display: flex;
+            gap: 15px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 5px;
+        }
+
+        .urgency-option {
+            flex: 1;
+            position: relative;
+        }
+
+        .urgency-option input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .urgency-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #374151;
+            transition: all 0.2s;
+            background: #fff;
+            /* Default white background for options */
+        }
+
+        .urgency-option input:checked+.urgency-label {
+            background-color: #f3f4f6;
+            /* Slight highlight */
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Colored dots */
+        .dot-circle {
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-green {
+            background-color: #10b981;
+        }
+
+        .dot-yellow {
+            background-color: #f59e0b;
+        }
+
+        .dot-red {
+            background-color: #ef4444;
+        }
+
+        /* Submit Button */
+        .btn-submit-blue {
+            background-color: #2563eb;
+            /* Bright blue like reference */
+            color: white;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            width: 100%;
+            /* Or auto centered? Image shows centered standard button, looks fairly wide */
+            margin-top: 20px;
+        }
+
+        .btn-submit-blue:hover {
+            background-color: #1d4ed8;
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Sidebar Wrapper -->
-    <div id="sidebar-wrapper">
-        <div class="sidebar-logo">
-            <img src="https://www.saylaniwelfare.com/static/media/logo_saylaniwelfare.22bf709605809177256c.png"
-                alt="Saylani Logo">
-            <span style="font-weight: 700; color: var(--primary-green);">Saylani Portal</span>
+    <div class="d-flex-wrapper">
+        <!-- Sidebar -->
+        <div id="sidebar-wrapper">
+            <div class="sidebar-logo">
+                <i class="fas fa-cube text-success fa-lg"></i>
+                <span class="fw-bold fs-5 text-dark ms-2">Saylani Portal</span>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="lostfound.html" class="nav-link active"><i class="fas fa-box"></i> Lost & Found</a></li>
+                <li><a href="complaints.html" class="nav-link"><i class="fas fa-file-invoice"></i> Complaints</a></li>
+                <li><a href="volunteers.html" class="nav-link"><i class="fas fa-users"></i> Volunteers</a></li>
+                <li><a href="notifications.html" class="nav-link"><i class="fas fa-bell"></i> Notifications</a></li>
+            </ul>
         </div>
 
-        <ul class="sidebar-nav">
-            <li>
-                <a href="dashboard.html" class="nav-link">
-                    <i class="fas fa-th-large"></i> <span>Dashboard</span>
-                </a>
-            </li>
-            <li>
-                <a href="lostfound.html" class="nav-link active">
-                    <i class="fas fa-box"></i> <span>Lost & Found</span>
-                </a>
-            </li>
-            <li>
-                <a href="complaints.html" class="nav-link">
-                    <i class="fas fa-file-alt"></i> <span>Complaints</span>
-                </a>
-            </li>
-            <li>
-                <a href="volunteers.html" class="nav-link">
-                    <i class="fas fa-hand-holding-heart"></i> <span>Volunteers</span>
-                </a>
-            </li>
-            <li>
-                <a href="#" class="nav-link">
-                    <i class="fas fa-bell"></i> <span>Notifications</span>
-                </a>
-            </li>
-        </ul>
-
-        <div style="position: absolute; bottom: 20px; width: 85%;">
-            <a href="#" id="logoutBtn" class="nav-link text-danger">
-                <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- Page Content -->
-    <div id="page-content-wrapper">
-        <div class="container-fluid">
-
+        <!-- Content -->
+        <div id="page-content-wrapper">
             <!-- Mobile Toggle -->
-            <button class="btn btn-light d-lg-none mb-3" id="menu-toggle"><i class="fas fa-bars"></i></button>
+            <button class="btn btn-light d-lg-none mb-3"
+                onclick="document.getElementById('sidebar-wrapper').classList.toggle('d-none')">
+                <i class="fas fa-bars"></i>
+            </button>
 
-            <h4 class="page-title mb-4">Lost & Found</h4>
+            <!-- Header -->
+            <div class="d-flex align-items-center mb-4">
+                <div class="bg-success text-white rounded p-2 me-3 d-flex align-items-center justify-content-center"
+                    style="width: 40px; height: 40px;">
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <h4 class="mb-0 fw-bold text-dark">Lost 'Found Report</h4>
+            </div>
 
-            <div class="row g-4">
+            <!-- Form Card -->
+            <div class="lf-form-card">
+                <h5 class="lf-header-title">Report Lost Item</h5>
 
-                <!-- LEFT COLUMN: Report Form -->
-                <div class="col-lg-4">
-                    <div class="form-card-lf">
-                        <div class="d-flex align-items-center mb-4 pb-3 border-bottom">
-                            <div class="icon-circle bg-icon-green me-3"
-                                style="width: 40px; height: 40px; font-size: 1rem;">
-                                <i class="fas fa-plus"></i>
-                            </div>
-                            <h5 class="mb-0 fw-bold text-dark">Report Item</h5>
-                        </div>
+                <form id="addItemForm"
+                    onsubmit="event.preventDefault(); alert('Submission simulated (Backend Removed)');">
+                    <!-- Item Name -->
+                    <div class="mb-3">
+                        <label class="form-label-custom">Item Name</label>
+                        <input type="text" class="form-control form-control-custom" id="itemTitle" required>
+                    </div>
 
-                        <form id="addItemForm">
-                            <div class="mb-3">
-                                <label class="form-label">Item Name</label>
-                                <input type="text" class="form-control" id="itemTitle" placeholder="e.g. Blue Backpack"
-                                    required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label">Category</label>
-                                <select class="form-select" id="itemCategory" required>
+                    <!-- Category Row (2 Cols) -->
+                    <div class="mb-3">
+                        <label class="form-label-custom">Category</label>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <select class="form-select form-select-custom" id="itemCategory" required>
+                                    <option selected>Meturs</option> <!-- Placeholder text from blurry image -->
                                     <option value="Electronics">Electronics</option>
                                     <option value="Clothing">Clothing</option>
-                                    <option value="Documents">Documents</option>
-                                    <option value="Accessories">Accessories</option>
-                                    <option value="Other">Other</option>
                                 </select>
                             </div>
-
-                            <div class="mb-3">
-                                <label class="form-label">Location</label>
-                                <select class="form-select" id="itemLocation">
-                                    <option value="Cafeteria">Cafeteria</option>
-                                    <option value="Library">Library</option>
-                                    <option value="Auditorium">Auditorium</option>
-                                    <option value="Classroom">Classroom</option>
-                                    <option value="Main Gate">Main Gate</option>
-                                    <option value="Grounds">Grounds</option>
+                            <div class="col-md-6">
+                                <select class="form-select form-select-custom" id="itemSubCategory">
+                                    <option selected>Elistworice</option> <!-- Placeholder text from blurry image -->
+                                    <option value="Phone">Phone</option>
+                                    <option value="Laptop">Laptop</option>
                                 </select>
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label">Description</label>
-                                <textarea class="form-control" id="itemDesc" rows="3"
-                                    placeholder="Describe specific details..." required></textarea>
-                            </div>
-
-                            <!-- Optional Image Field if needed, kept hidden or optional as per prompt focus on UI -->
-                            <input type="hidden" id="itemImage" value="">
-                            <input type="hidden" id="itemStatus" value="Pending">
-
-                            <div class="mb-4">
-                                <label class="form-label mb-2 d-block">Urgency Level</label>
-                                <div class="d-flex gap-2">
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="radio" name="urgency" id="urgLow"
-                                            value="Low" checked>
-                                        <label class="form-check-label small" for="urgLow">Low</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="radio" name="urgency" id="urgMed"
-                                            value="Medium">
-                                        <label class="form-check-label small" for="urgMed">Medium</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="radio" name="urgency" id="urgHigh"
-                                            value="High">
-                                        <label class="form-check-label small" for="urgHigh">High</label>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <button type="submit"
-                                class="btn btn-action-custom btn-blue-main w-100 justify-content-center">
-                                <i class="fas fa-paper-plane me-2"></i> Submit Report
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- RIGHT COLUMN: Recent Items List -->
-                <div class="col-lg-8">
-                    <div class="form-card-lf">
-                        <div class="d-flex justify-content-between align-items-center mb-4">
-                            <h5 class="mb-0 fw-bold text-dark">Recent Items</h5>
-
-                            <div class="input-group" style="width: 250px;">
-                                <span class="input-group-text bg-light border-end-0 border-0"><i
-                                        class="fas fa-search text-muted"></i></span>
-                                <input type="text" id="searchInput"
-                                    class="form-control bg-light border-start-0 border-0 shadow-none"
-                                    placeholder="Search items...">
-                            </div>
-                        </div>
-
-                        <!-- Grid for Items -->
-                        <div id="itemsGrid" class="row g-3">
-                            <div class="col-12 text-center text-muted py-5">
-                                <div class="spinner-border text-primary" role="status">
-                                    <span class="visually-hidden">Loading...</span>
-                                </div>
-                                <p class="mt-2 small">Loading ecosystem...</p>
                             </div>
                         </div>
                     </div>
-                </div>
 
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label class="form-label-custom">Description</label>
+                        <textarea class="form-control form-control-custom" id="itemDesc" rows="3"
+                            placeholder="Description"></textarea>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="mb-3">
+                        <label class="form-label-custom">Location</label>
+                        <select class="form-select form-select-custom" id="itemLocation">
+                            <option selected disabled></option>
+                            <option value="Main Hall">Main Hall</option>
+                            <option value="Auditorium">Auditorium</option>
+                        </select>
+                    </div>
+
+                    <!-- Urgency -->
+                    <div class="mb-4">
+                        <label class="form-label-custom">Urgency</label>
+                        <div class="urgency-container">
+                            <div class="urgency-option">
+                                <input type="radio" name="urgency" id="urgLow" value="Low" checked>
+                                <label class="urgency-label" for="urgLow">
+                                    <span class="dot-circle dot-green"></span> Low
+                                </label>
+                            </div>
+                            <div class="urgency-option">
+                                <input type="radio" name="urgency" id="urgMed" value="Medium">
+                                <label class="urgency-label" for="urgMed">
+                                    <span class="dot-circle dot-yellow"></span> Medium
+                                </label>
+                            </div>
+                            <div class="urgency-option">
+                                <input type="radio" name="urgency" id="urgHigh" value="High">
+                                <label class="urgency-label" for="urgHigh">
+                                    <span class="dot-circle dot-red"></span> High
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Button -->
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-submit-blue px-5">Submit Complaint</button>
+                    </div>
+                </form>
             </div>
+
         </div>
     </div>
 
-    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="module" src="js/firebase.js"></script>
-    <script type="module" src="js/main.js"></script>
-    <script type="module" src="js/lostfound.js"></script>
-    <script type="module">
-        const toggle = document.getElementById('menu-toggle');
-        if (toggle) {
-            toggle.addEventListener('click', () => {
-                document.getElementById('sidebar-wrapper').classList.toggle('active');
-            });
-        }
-    </script>
+    <script src="js/main.js"></script>
+    <!-- Backend scripts removed -->
 </body>
 
 </html>

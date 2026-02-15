@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - Saylani Campus Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .notify-container {
+            max-width: 450px;
+            /* Narrower to match the vertical list look */
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            font-family: var(--bs-body-font-family);
+        }
+
+        .notify-header {
+            background-color: #2c3e50;
+            /* Dark charcoal/blue from image */
+            color: white;
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .notify-header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .notify-icon-box {
+            background: #fff;
+            color: #ef4444;
+            /* Reddish like image icon */
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .notify-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .notify-list {
+            padding: 10px 0;
+        }
+
+        .notify-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px 25px;
+            border-bottom: 1px solid #f3f4f6;
+            transition: background-color 0.2s;
+        }
+
+        .notify-item:last-child {
+            border-bottom: none;
+        }
+
+        .notify-item:hover {
+            background-color: #f9fafb;
+        }
+
+        .n-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .bg-orange-soft {
+            background-color: #d97706;
+        }
+
+        /* Complaint resolved */
+        .bg-blue-soft {
+            background-color: #4f46e5;
+        }
+
+        /* Laptop found */
+        .bg-green-soft {
+            background-color: #16a34a;
+        }
+
+        /* Event */
+        .bg-sky-soft {
+            background-color: #2563eb;
+        }
+
+        /* Staff */
+
+        .n-content {
+            flex-grow: 1;
+        }
+
+        .n-text {
+            font-weight: 700;
+            color: #1f2937;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .n-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="d-flex-wrapper">
+        <!-- Sidebar -->
+        <div id="sidebar-wrapper">
+            <div class="sidebar-logo">
+                <i class="fas fa-cube text-success fa-lg"></i>
+                <span class="fw-bold fs-5 text-dark ms-2">Saylani Portal</span>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="lostfound.html" class="nav-link"><i class="fas fa-box"></i> Lost & Found</a></li>
+                <li><a href="complaints.html" class="nav-link"><i class="fas fa-file-invoice"></i> Complaints</a></li>
+                <li><a href="volunteers.html" class="nav-link"><i class="fas fa-users"></i> Volunteers</a></li>
+                <li><a href="notifications.html" class="nav-link active"><i class="fas fa-bell"></i> Notifications</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Content -->
+        <div id="page-content-wrapper">
+            <!-- Mobile Toggle -->
+            <button class="btn btn-light d-lg-none mb-3"
+                onclick="document.getElementById('sidebar-wrapper').classList.toggle('d-none')">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Notifications Card Replica -->
+            <div class="notify-container mt-4">
+                <!-- Header -->
+                <div class="notify-header">
+                    <div class="notify-header-left">
+                        <div class="notify-icon-box">
+                            <i class="fas fa-heart"></i> <!-- Looks like heart or shield in square white box -->
+                        </div>
+                        <h4 class="notify-title">Notifications</h4>
+                    </div>
+                    <div class="text-white opacity-50">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                </div>
+
+                <!-- List -->
+                <div class="notify-list">
+
+                    <!-- Item 1 -->
+                    <div class="notify-item">
+                        <div class="n-icon bg-orange-soft">
+                            <i class="fas fa-lock"></i> <!-- Lock icon -->
+                        </div>
+                        <div class="n-content">
+                            <div class="n-text">Complaint Marked as Resolved</div>
+                            <div class="n-meta">
+                                <span>21 May 2023</span>
+                                <span>40m</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="notify-item">
+                        <div class="n-icon bg-blue-soft">
+                            <i class="fas fa-leaf"></i> <!-- Leaf/Feather icon -->
+                        </div>
+                        <div class="n-content">
+                            <div class="n-text">Laptop Found: Matches with Your Report!</div>
+                            <div class="n-meta">
+                                <span>13 May 2023</span> <!-- Text is blurry, guessing mostly -->
+                                <span>45m</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="notify-item">
+                        <div class="n-icon bg-green-soft">
+                            <i class="fas fa-calendar-check"></i> <!-- K/Calendar icon -->
+                        </div>
+                        <div class="n-content">
+                            <div class="n-text">Reminder: Event Tomorrow</div>
+                            <div class="n-meta">
+                                <span>21 May 2023</span>
+                                <span>4hr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="notify-item">
+                        <div class="n-icon bg-sky-soft">
+                            <i class="fas fa-user"></i> <!-- Person icon -->
+                        </div>
+                        <div class="n-content">
+                            <div class="n-text">Staff Request!</div>
+                            <div class="n-meta">
+                                <span>22 June</span>
+                                <span>30m</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <!-- Backend scripts removed -->
+</body>
+
+</html>
